@@ -5,10 +5,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-if [[ "$OSTYPE" == linux* ]]; then
-  export PATH=$HOME/bin:$HOME/.local/bin:$HOME/.local/nvim/bin:/usr/local/bin:$HOME/Apps/texlive/2025/bin/x86_64-linux:$PATH
-fi
-
 #!/bin/zsh
 #
 # .zshrc - Zsh file loaded on interactive shell sessions.
