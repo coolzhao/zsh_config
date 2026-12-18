@@ -20,8 +20,13 @@ if [[ "$OSTYPE" == linux* ]]; then
   export PATH=$HOME/bin:$HOME/.local/bin:$HOME/.local/nvim/bin:/usr/local/bin:$HOME/Apps/texlive/2025/bin/x86_64-linux:$PATH
 fi
 
-# You can use .zprofile to set environment vars for non-login, non-interactive shells.
-if [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
+if [[ "$OSTYPE" == linux* ]]; then
+  # Reuse the running ssh-agent (started at login by .zprofile); never start one here.
+  if [[ -z "$SSH_AUTH_SOCK" && -r ~/.ssh/agent.env ]]; then
+    source ~/.ssh/agent.env >/dev/null
+  fi
+# On macOS, non-login shells get their environment vars from .zprofile.
+elif [[ ( "$SHLVL" -eq 1 && ! -o LOGIN ) && -s "${ZDOTDIR:-$HOME}/.zprofile" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprofile"
 fi
 
