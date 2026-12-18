@@ -43,20 +43,9 @@ else
   CONDADIR=$HOME/miniconda3
 fi
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$($CONDADIR'/bin/conda' 'shell.bash' 'hook' 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-else
-    if [ -f $CONDADIR"/etc/profile.d/conda.sh" ]; then
-        . $CONDADIR"/etc/profile.d/conda.sh"
-    else
-        export PATH=$CONDADIR"/bin:$PATH"
-    fi
-fi
-unset __conda_setup
-# <<< conda initialize <<<
+# Define the conda command only: much faster than the "conda init" block, but base is
+# not activated. Don't rerun "conda init zsh", which would add that block back.
+[[ -f $CONDADIR/etc/profile.d/conda.sh ]] && source $CONDADIR/etc/profile.d/conda.sh
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
@@ -72,7 +61,11 @@ fi
 
 
 export NVM_DIR="$HOME/.config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" --no-use  # This loads nvm, without the slow "nvm use"
+# Put the newest installed node on PATH instead.
+nodebins=($NVM_DIR/versions/node/*/bin(Nn))
+(( $#nodebins )) && path=($nodebins[-1] $path)
+unset nodebins
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 test -e "${ZDOTDIR}/.iterm2_shell_integration.zsh" && source "${ZDOTDIR}/.iterm2_shell_integration.zsh" || true
