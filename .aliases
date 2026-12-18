@@ -4,16 +4,12 @@
 #
 
 # single character aliases - be sparing!
-alias _=sudo
-alias l=ls
 alias g=git
 
 # mask built-ins with better defaults
 alias vi=vim
 
-# more ways to ls
-alias ll='ls -lh'
-alias la='ls -lAh'
+# more ways to ls (l, ll, la and _ come from Oh My Zsh)
 alias ldot='ls -ld .*'
 
 # fix common typos

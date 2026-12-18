@@ -67,7 +67,6 @@ agkozak/zsh-z
 # host your own custom plugins.
 #
 ###
-$ZDOTDIR/.aliases
 #$ZDOTDIR/custom/plugins/example
 
 
@@ -240,3 +239,6 @@ zsh-users/zsh-history-substring-search
 
 # Added by Joey
 jeffreytse/zsh-vi-mode
+
+# Own aliases: keep last, so they win over the plugins' aliases
+$ZDOTDIR/.aliases
